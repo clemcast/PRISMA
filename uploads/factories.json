@@ -1,0 +1,22 @@
+[
+    {"id": 2, "Name": "COFI"},
+    {"id": 3, "Name": "COPLES"},
+    {"id": 4, "Name": "CUAP"},
+    {"id": 5, "Name": "DOPELESS 1"},
+    {"id": 6, "Name": "DOPELESS 2"},
+    {"id": 7, "Name": "FACE"},
+    {"id": 8, "Name": "FAT 1"},
+    {"id": 9, "Name": "FAT 2"},
+    {"id": 10, "Name": "FAT 3"},
+    {"id": 11, "Name": "FAVA"},
+    {"id": 12, "Name": "FESF"},
+    {"id": 13, "Name": "LABO"},
+    {"id": 14, "Name": "N3"},
+    {"id": 15, "Name": "PREMIUM 1"},
+    {"id": 16, "Name": "PREMIUM 2"},
+    {"id": 17, "Name": "PREMIUM 31"},
+    {"id": 18, "Name": "SERVICIOS"},
+    {"id": 19, "Name": "UT FAT 3"},
+    {"id": 20, "Name": "AUMA"},
+    {"id": 21, "Name": "AUMA"}
+]

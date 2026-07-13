@@ -1,0 +1,23 @@
+# macOS
+.DS_Store
+
+# Seguridad y Credenciales
+.env
+env
+
+# Python y Entornos Virtuales
+__pycache__/
+*.pyc
+flask_session/
+venv/
+.venv/
+
+# Modelos pesados de IA
+local_model/
+
+# Datos Industriales y Vectores (Propiedad Intelectual)
+uploads/factories.csv
+uploads/raw_cases.csv
+uploads/feedback_log.csv
+uploads/*.pkl
+uploads/vectores/

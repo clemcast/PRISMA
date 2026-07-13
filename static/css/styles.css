@@ -1,0 +1,275 @@
+/* ==========================================
+   VARIABLES BASE (Modo industrial por defecto)
+   ========================================== */
+:root {
+  --bg-body: linear-gradient(135deg, #f0f2f5, #e9ecef);
+  --bg-card: #ffffff;
+  --text-main: #212529;
+  --text-muted: #6c757d;
+  --border-color: #c4c8cc;
+  --highlight-bg: #f8f9fa;
+  
+  /* Colores de temporada por defecto (Azul Industrial) */
+  --primary-grad: linear-gradient(90deg, #0d6efd, #0b5ed7);
+  --accent-color: #0d6efd;
+  --dept-color: #0d6efd;
+}
+
+/* --- TEMPORADAS --- */
+[data-season="navidad"] { --primary-grad: linear-gradient(90deg, #d90429, #ef233c); --accent-color: #2b9348; --dept-color: #d90429; --bg-body: linear-gradient(135deg, #f8f9fa, #dde7ee); }
+[data-season="sanvalentin"] { 
+    --primary-grad: linear-gradient(90deg, #e01e37, #da1e37); 
+    --accent-color: #ff4d6d; 
+    --dept-color: #a4133c;
+    --bg-body: linear-gradient(135deg, #ffe5ec, #ffc2d1); 
+}
+[data-season="primavera"] { 
+    --primary-grad: linear-gradient(90deg, #70e000, #38b000); 
+    --accent-color: #ffcc00; 
+    --dept-color: #38b000;
+    --bg-body: linear-gradient(135deg, #fffae3, #fff59d);
+}
+[data-season="madres"] { 
+    --primary-grad: linear-gradient(90deg, #b5838d, #6d6875); 
+    --accent-color: #ffb4a2; 
+    --dept-color: #b5838d;
+    --bg-body: linear-gradient(135deg, #e5989b, #ffcdb2);
+}
+[data-season="ingeniero"] { --primary-grad: linear-gradient(90deg, #ffb703, #fb8500); --accent-color: #023047; --dept-color: #fb8500; }
+[data-season="patrio"] { --primary-grad: linear-gradient(90deg, #009c3b, #008431); --accent-color: #ce1126; --dept-color: #009c3b; }
+[data-season="rosa"] { --primary-grad: linear-gradient(90deg, #ff8fab, #fb6f92); --accent-color: #ff5d8f; --dept-color: #c9184a; }
+[data-season="muertos"] { 
+  --primary-grad: linear-gradient(90deg, #ff9f1c, #f3722c); 
+  --accent-color: #7209b7; 
+  --dept-color: #ff9f1c; 
+  --bg-body: linear-gradient(135deg, #2b2d42, #8d99ae); 
+}
+[data-season="muertos"] body { color: #fff; }
+[data-season="muertos"] .search-card, [data-season="muertos"] .result-card { background: #fff; color: #212529; }
+
+/* --- ESTILOS GENERALES --- */
+body {
+  background: var(--bg-body);
+  color: var(--text-main);
+  font-family: 'Segoe UI', Helvetica, Arial, sans-serif;
+  min-height: 100vh;
+  transition: all 0.5s ease;
+}
+
+.main-container { max-width: 950px; margin: 20px auto; padding: 15px; }
+@media (min-width: 768px) { .main-container { margin: 50px auto; padding: 20px; } }
+
+/* Animación del Ícono de Temporada */
+.season-icon { 
+  font-size: 1.8rem; margin-left: 10px; display: inline-block;
+  animation: float 3s ease-in-out infinite; vertical-align: middle;
+}
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+
+.dept-badge {
+  text-transform: uppercase; font-size: 0.75rem; letter-spacing: 1.5px;
+  font-weight: 700; color: var(--dept-color); margin-bottom: 5px;
+  display: inline-block; border-bottom: 2px solid var(--dept-color); padding-bottom: 2px;
+}
+
+.search-card, .result-card {
+  background: var(--bg-card); border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1); border: 1px solid var(--border-color);
+}
+.search-card { padding: 25px; }
+.result-card {
+  border-left: 6px solid var(--accent-color);
+  margin-bottom: 15px; padding: 20px; transition: transform 0.2s;
+}
+.result-card:hover { transform: translateY(-3px); }
+
+.btn-primary { background: var(--primary-grad); border: none; font-weight: 600; }
+.btn-primary:hover { opacity: 0.9; box-shadow: 0 4px 12px rgba(0,0,0,0.2); }
+
+/* CONTROLES SUPERIORES (Debug + DarkMode) */
+.top-controls {
+  position: absolute; top: 20px; right: 20px;
+  display: flex; gap: 10px; align-items: center; z-index: 1000;
+}
+
+.theme-toggle-btn {
+  background: var(--bg-card); border: 1px solid var(--border-color);
+  color: var(--text-main); width: 40px; height: 40px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center; cursor: pointer;
+}
+
+.season-selector {
+  font-size: 0.8rem; padding: 5px; border-radius: 5px;
+  border: 1px solid var(--border-color); background: var(--bg-card); color: var(--text-main);
+}
+
+.icon { width: 1.1em; height: 1.1em; fill: currentColor; vertical-align: -0.2em; }
+.loader { display: none; text-align: center; margin-top: 20px; }
+.solution-box { background-color: var(--highlight-bg); padding: 15px; border-radius: 8px; border-left: 3px solid #198754; margin-top: 10px; color: #212529; }
+
+/* ==========================================
+   MODO OSCURO GLOBAL (Base para todos)
+   ========================================== */
+[data-bs-theme="dark"] {
+  --bg-card: #1e1e1e;
+  --text-main: #f0f2f5;     /* Blanco suave para evitar fatiga */
+  --text-muted: #a0a0a0;
+  --border-color: #383838;
+  --highlight-bg: #2d2d2d;
+  --bg-body: #121212;       /* Fondo sólido por defecto */
+}
+
+/* ==========================================
+   VARIANTES ESTACIONALES EN MODO OSCURO
+   ========================================== */
+
+/* San Valentín: Tonos vino y carmesí */
+[data-bs-theme="dark"][data-season="sanvalentin"] {
+  --bg-body: linear-gradient(135deg, #44000b, #210005);
+  --primary-grad: linear-gradient(90deg, #a4133c, #800f2f);
+  --accent-color: #ff4d6d;
+  --dept-color: #ff758f;
+}
+
+/* Navidad: Verde pino profundo y rojo quemado */
+[data-bs-theme="dark"][data-season="navidad"] {
+  --bg-body: linear-gradient(135deg, #051b0f, #0a2e1a);
+  --primary-grad: linear-gradient(90deg, #780116, #d90429);
+  --accent-color: #2b9348;
+  --dept-color: #55a630;
+}
+
+/* Primavera: Verde musgo y ocre */
+[data-bs-theme="dark"][data-season="primavera"] {
+  --bg-body: linear-gradient(135deg, #1a2e05, #2d3a1a);
+  --primary-grad: linear-gradient(90deg, #38b000, #008000);
+  --accent-color: #ffcc00;
+  --dept-color: #9ef01a;
+}
+
+/* Madres: Púrpura oscuro y rosa viejo */
+[data-bs-theme="dark"][data-season="madres"] {
+  --bg-body: linear-gradient(135deg, #2d1b24, #1a0f14);
+  --primary-grad: linear-gradient(90deg, #6d6875, #4a4e69);
+  --accent-color: #b5838d;
+  --dept-color: #e5989b;
+}
+
+/* Ingeniero: Azul petróleo y naranja quemado */
+[data-bs-theme="dark"][data-season="ingeniero"] {
+  --bg-body: linear-gradient(135deg, #021a24, #010c11);
+  --primary-grad: linear-gradient(90deg, #e67e00, #d35400);
+  --accent-color: #3498db;
+  --dept-color: #ffb703;
+}
+
+/* Patrio: Verde bandera oscuro y rojo sangre */
+[data-bs-theme="dark"][data-season="patrio"] {
+  --bg-body: linear-gradient(135deg, #002e11, #1a0000);
+  --primary-grad: linear-gradient(90deg, #006400, #004d00);
+  --accent-color: #ce1126;
+  --dept-color: #009c3b;
+}
+
+/* Rosa: Fucsia oscuro y grafito */
+[data-bs-theme="dark"][data-season="rosa"] {
+  --bg-body: linear-gradient(135deg, #2d0015, #1a000c);
+  --primary-grad: linear-gradient(90deg, #c9184a, #a4133c);
+  --accent-color: #ff8fab;
+  --dept-color: #fb6f92;
+}
+
+/* Muertos: Naranja cempasúchil y morado profundo */
+[data-bs-theme="dark"][data-season="muertos"] {
+  --bg-body: linear-gradient(135deg, #1a0a00, #2d1400);
+  --primary-grad: linear-gradient(90deg, #d35400, #e67e00);
+  --accent-color: #7209b7;
+  --dept-color: #ff9f1c;
+}
+/* Modifica tu regla de .result-card h6 para que siempre use la variable */
+.result-card h6 {
+  color: var(--text-main) !important; /* Forzamos el uso de la variable actualizada */
+}
+
+/* Estilos para la caja de solución */
+[data-bs-theme="dark"] .solution-box { 
+    background-color: #2c2c2c; 
+    border-left: 3px solid #00bc8c; 
+    color: #e0e0e0; 
+}
+
+[data-bs-theme="dark"] .solution-box .text-success,
+[data-bs-theme="dark"] .solution-box strong,
+[data-bs-theme="dark"] .solution-box b {
+    color: inherit; 
+}
+
+[data-bs-theme="dark"] .solution-box *:not(.text-success):not(strong):not(b) {
+    color: #e0e0e0 !important;
+}
+
+[data-bs-theme="dark"] .dept-badge { color: #fff; }
+[data-bs-theme="dark"] .text-muted { color: #b0b0b0 !important; }
+
+[data-bs-theme="dark"] #prevBtn, 
+[data-bs-theme="dark"] #nextBtn { 
+    background: var(--primary-grad) !important; 
+    color: white !important; 
+    border: none; 
+}
+
+/* Ajuste para texto IA */
+#ai-content p { margin-bottom: 10px; }
+#ai-content ul { margin-bottom: 10px; padding-left: 20px; }
+#ai-content li { margin-bottom: 5px; }
+
+/* --- ANIMACIÓN DE CARGA (Ondas) --- */
+.loading-wave {
+    display: flex; justify-content: center; align-items: center;
+    height: 20px; margin-top: 10px;
+}
+
+.loading-bar {
+    width: 12px; height: 12px; margin: 0 5px;
+    background-color: #6f42c1; border-radius: 50%;
+    animation: wave 1s ease-in-out infinite;
+}
+
+.loading-bar:nth-child(1) { animation-delay: 0s; }
+.loading-bar:nth-child(2) { animation-delay: 0.1s; }
+.loading-bar:nth-child(3) { animation-delay: 0.2s; }
+.loading-bar:nth-child(4) { animation-delay: 0.3s; }
+
+@keyframes wave {
+    0%, 100% { transform: translateY(0); opacity: 0.6; }
+    50% { transform: translateY(-10px); opacity: 1; background-color: #00bc8c; }
+}
+
+[data-bs-theme="dark"] .loading-bar { background-color: #b0b0b0; }
+
+/* ==========================================
+   NUEVOS ESTILOS: BOTONES DE FEEDBACK
+   ========================================== */
+.feedback-btn {
+    cursor: pointer;
+    font-size: 1.3rem;
+    padding: 4px 12px;
+    border-radius: 6px;
+    transition: all 0.2s ease;
+    border: 1px solid transparent;
+    background: transparent;
+    margin-left: 5px;
+}
+
+.feedback-btn:hover {
+    transform: scale(1.2);
+    background-color: rgba(0,0,0,0.05);
+}
+
+.feedback-container .text-muted {
+    font-size: 0.85rem;
+}
+
+[data-bs-theme="dark"] .feedback-btn:hover {
+    background-color: rgba(255,255,255,0.1);
+}

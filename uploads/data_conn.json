@@ -1,0 +1,5 @@
+{
+    "csv_filename": "raw_cases.csv",
+    "pkl_filename": "vectores_raw_cases.pkl",
+    "model_path": "local_model/paraphrase-multilingual-mpnet-base-v2"
+}
